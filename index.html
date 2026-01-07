@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usher Counter App</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #444;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .counter-box {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dot-label {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .dot {
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .number-input {
+            width: 100%;
+            padding: 18px 0;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 22px;
+            background-color: #fdfdfd;
+            cursor: pointer; /* Shows it is clickable */
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        /* Effect when clicking/tapping */
+        .number-input:active {
+            transform: scale(0.95);
+            background-color: #f0f0f0;
+        }
+
+        .active-input {
+            border: 2px solid #5d87a8;
+        }
+
+        .full-width {
+            grid-column: span 2;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #bc4227;
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover { background-color: #a03820; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <label>Counter/Usher Name</label>
+    <input type="text" class="text-input" placeholder="Enter your name">
+
+    <div class="grid-container">
+        <div class="counter-box">
+            <div class="dot-label"><span class="dot" style="background-color: #1a73e8;"></span> Adults</div>
+            <input type="number" class="number-input active-input" value="0" onclick="increment(this)">
+        </div>
+
+        <div class="counter-box">
+            <div class="dot-label"><span class="dot" style="background-color: #34a853;"></span> Children</div>
+            <input type="number" class="number-input" value="0" onclick="increment(this)">
+        </div>
+
+        <div class="counter-box">
+            <div class="dot-label"><span class="dot" style="background-color: #1a73e8;"></span> Males</div>
+            <input type="number" class="number-input" value="0" onclick="increment(this)">
+        </div>
+
+        <div class="counter-box">
+            <div class="dot-label"><span class="dot" style="background-color: #d01884;"></span> Females</div>
+            <input type="number" class="number-input" value="0" onclick="increment(this)">
+        </div>
+
+        <div class="counter-box full-width">
+            <div class="dot-label"><span class="dot" style="background-color: #f29900;"></span> First-Timers</div>
+            <input type="number" class="number-input" value="0" onclick="increment(this)">
+        </div>
+    </div>
+
+    <button class="submit-btn" onclick="submitData()">
+        <span>✓</span> Submit Count
+    </button>
+</div>
+
+<script>
+    // This function adds 1 every time the box is clicked
+    function increment(input) {
+        input.value = parseInt(input.value) + 1;
+    }
+
+    function submitData() {
+        alert("Count submitted successfully!");
+        // Here you would normally send the data to a database
+    }
+</script>
+    <style>
+        :root {
+            --primary-bg: #fdfdfd;
+            --header-red: #801a1a;
+            --card-border: #e0e0e0;
+            --text-gray: #666;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .app-container {
+            background-color: var(--primary-bg);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Top Red Card */
+        .header-card {
+            background-color: var(--header-red);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin: 15px;
+            border-radius: 15px;
+        }
+
+        .header-card h1 {
+            font-size: 60px;
+            margin: 0;
+        }
+
+        .header-card p {
+            font-size: 16px;
+            color: #ffccbc;
+            margin: 5px 0 0 0;
+        }
+
+        /* Grid Layout */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding: 0 15px;
+        }
+
+        .counter-card {
+            border: 1px solid var(--card-border);
+            border-radius: 15px;
+            padding: 20px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.1s, background-color 0.2s;
+            user-select: none;
+        }
+
+        .counter-card:active {
+            transform: scale(0.96);
+            background-color: #f9f9f9;
+        }
+
+        .label {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .count-value {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        /* Specific Colors from image */
+        .adults { color: #1a73e8; }
+        .children { color: #34a853; }
+        .males { color: #1a73e8; }
+        .females { color: #c2185b; }
+        .visitors { color: #8d4f00; }
+
+        .full-width {
+            grid-column: span 2;
+            margin: 15px 15px;
+            border: 2px solid #ffd54f; /* Yellow border for visitors */
+            background-color: #fffdf7;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="header-card">
+        <h1 id="total-display">0</h1>
+        <p><span id="submission-count">0</span> counters submitted</p>
+    </div>
+
+    <div class="grid-container">
+        <div class="counter-card" onclick="updateCount('adults-val', 1)">
+            <div class="label adults">Adults</div>
+            <div class="count-value adults" id="adults-val">0</div>
+        </div>
+
+        <div class="counter-card" onclick="updateCount('children-val', 1)">
+            <div class="label children">Children</div>
+            <div class="count-value children" id="children-val">0</div>
+        </div>
+
+        <div class="counter-card" onclick="updateCount('males-val', 1)">
+            <div class="label males">Males</div>
+            <div class="count-value males" id="males-val">0</div>
+        </div>
+
+        <div class="counter-card" onclick="updateCount('females-val', 1)">
+            <div class="label females">Females</div>
+            <div class="count-value females" id="females-val">0</div>
+        </div>
+    </div>
+
+    <div class="counter-card full-width" onclick="updateCount('visitors-val', 1)">
+        <div class="label visitors">🌟 FIRST-TIME VISITORS</div>
+        <div class="count-value visitors" id="visitors-val">0</div>
+    </div>
+
+    <div class="footer">
+        Salem Church Census System • Built with love for faithful counting
+    </div>
+</div>
+
+<script>
+    let totalCounters = 0;
+
+    function updateCount(id, amount) {
+        // 1. Update individual card
+        const element = document.getElementById(id);
+        let currentVal = parseInt(element.innerText);
+        element.innerText = currentVal + amount;
+
+        // 2. Update the Big Header Total
+        // We only sum Adults + Children (or however your specific math works)
+        const adults = parseInt(document.getElementById('adults-val').innerText);
+        const children = parseInt(document.getElementById('children-val').innerText);
+        
+        document.getElementById('total-display').innerText = adults + children;
+
+        // 3. Update 'counters submitted' tracking (purely visual for this demo)
+        totalCounters++;
+        document.getElementById('submission-count').innerText = totalCounters;
+    }
+</script>
+
+</body>
+</html>
